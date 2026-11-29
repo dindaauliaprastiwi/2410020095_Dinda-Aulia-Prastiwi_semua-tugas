@@ -1,0 +1,324 @@
+[
+    {
+        "id": "12950d4a4fce2019",
+        "type": "tab",
+        "label": "Challenge Level 2",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "8ea06e7759310ead",
+        "type": "mqtt in",
+        "z": "12950d4a4fce2019",
+        "name": "Suhu",
+        "topic": "iot/2410020095/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "l2b",
+        "inputs": 0,
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "24627298c528dd38",
+                "020dc170e67a4123"
+            ]
+        ]
+    },
+    {
+        "id": "24627298c528dd38",
+        "type": "ui_gauge",
+        "z": "12950d4a4fce2019",
+        "name": "",
+        "group": "l2g",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Suhu",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "x": 330,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "020dc170e67a4123",
+        "type": "function",
+        "z": "12950d4a4fce2019",
+        "name": "Cek Suhu > 35",
+        "func": "var t = parseFloat(msg.payload);\nif (isNaN(t)) return null;\nif (t > 35) {\n  return [\n    {payload: \"⚠️ PERINGATAN: Suhu \" + t + \"°C melebihi 35°C!\", topic: \"ALARM SUHU\"},\n    {payload: \"ALARM! Suhu \" + t + \"°C\", color: \"red\"}\n  ];\n}\nreturn [null, {payload: \"Normal (\" + t + \"°C)\", color: \"green\"}];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 120,
+        "wires": [
+            [
+                "e7d0c81269252799"
+            ],
+            [
+                "0d8af9b992387563"
+            ]
+        ]
+    },
+    {
+        "id": "e7d0c81269252799",
+        "type": "ui_toast",
+        "z": "12950d4a4fce2019",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "red",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "Notifikasi Merah",
+        "x": 570,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "0d8af9b992387563",
+        "type": "ui_text",
+        "z": "12950d4a4fce2019",
+        "group": "l2g",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Alarm Dashboard",
+        "format": "<span style=\"color:{{msg.color}}; font-weight:bold\">{{msg.payload}}</span>",
+        "layout": "row-spread",
+        "x": 570,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "6d2031c2b7741839",
+        "type": "ui_switch",
+        "z": "12950d4a4fce2019",
+        "name": "",
+        "label": "LED",
+        "tooltip": "",
+        "group": "l2g",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "x": 110,
+        "y": 220,
+        "wires": [
+            [
+                "d20c4bed918e43c8",
+                "7b73ae3ab0dddafb"
+            ]
+        ]
+    },
+    {
+        "id": "d20c4bed918e43c8",
+        "type": "mqtt out",
+        "z": "12950d4a4fce2019",
+        "name": "Kontrol LED",
+        "topic": "iot/2410020095/aktuator/led",
+        "qos": "0",
+        "retain": "false",
+        "broker": "l2b",
+        "x": 340,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "22e407a5c8fbb0ed",
+        "type": "ui_slider",
+        "z": "12950d4a4fce2019",
+        "name": "",
+        "label": "PWM LED",
+        "tooltip": "",
+        "group": "l2g",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "x": 120,
+        "y": 280,
+        "wires": [
+            [
+                "6fbd5d783ca10f4f"
+            ]
+        ]
+    },
+    {
+        "id": "6fbd5d783ca10f4f",
+        "type": "mqtt out",
+        "z": "12950d4a4fce2019",
+        "name": "Kontrol PWM",
+        "topic": "iot/2410020095/aktuator/pwm",
+        "qos": "0",
+        "retain": "false",
+        "broker": "l2b",
+        "x": 340,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "ae47fa155a51186a",
+        "type": "mqtt in",
+        "z": "12950d4a4fce2019",
+        "name": "Status LED",
+        "topic": "iot/2410020095/status/led",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "l2b",
+        "inputs": 0,
+        "x": 130,
+        "y": 350,
+        "wires": [
+            [
+                "a7cd60bf6d7e94c2"
+            ]
+        ]
+    },
+    {
+        "id": "a7cd60bf6d7e94c2",
+        "type": "ui_text",
+        "z": "12950d4a4fce2019",
+        "group": "l2g",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Status LED",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 340,
+        "y": 350,
+        "wires": []
+    },
+    {
+        "id": "44d446398080c27d",
+        "type": "mqtt in",
+        "z": "12950d4a4fce2019",
+        "name": "Alarm ESP32",
+        "topic": "iot/2410020095/alarm/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "l2b",
+        "inputs": 0,
+        "x": 130,
+        "y": 420,
+        "wires": [
+            [
+                "a8c1df324c9c5150"
+            ]
+        ]
+    },
+    {
+        "id": "a8c1df324c9c5150",
+        "type": "ui_text",
+        "z": "12950d4a4fce2019",
+        "group": "l2g",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Alarm dari ESP32",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 350,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "7b73ae3ab0dddafb",
+        "type": "function",
+        "z": "12950d4a4fce2019",
+        "name": "status LED",
+        "func": "if (msg.payload == \"ON\" || msg.payload == true || msg.payload == 1) {\n    msg.payload = \"ON\";\n} else {\n    msg.payload = \"OFF\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 260,
+        "wires": [
+            [
+                "a7cd60bf6d7e94c2"
+            ]
+        ]
+    },
+    {
+        "id": "l2b",
+        "type": "mqtt-broker",
+        "name": "EMQX L2",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "l2g",
+        "type": "ui_group",
+        "name": "Level 2",
+        "tab": "l2t",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "l2t",
+        "type": "ui_tab",
+        "name": "Kontrol IoT L2",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "8d70ba377025800a",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

@@ -1,0 +1,523 @@
+[
+    {
+        "id": "l3f",
+        "type": "tab",
+        "label": "Challenge Level 3",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "a1",
+        "type": "mqtt in",
+        "z": "l3f",
+        "name": "Suhu",
+        "topic": "iot/2410020095/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "047a9d7b5e22894b",
+        "inputs": 0,
+        "x": 120,
+        "y": 60,
+        "wires": [
+            [
+                "a2",
+                "a3"
+            ]
+        ]
+    },
+    {
+        "id": "a2",
+        "type": "ui_gauge",
+        "z": "l3f",
+        "name": "",
+        "group": "e3b123847e528280",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Suhu",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "x": 330,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "a3",
+        "type": "function",
+        "z": "l3f",
+        "name": "Cek Suhu > 35",
+        "func": "var t = parseFloat(msg.payload);\nif (isNaN(t)) return null;\nif (t > 35) {\n  return [\n    {payload: \"⚠️ PERINGATAN: Suhu \" + t + \"°C melebihi 35°C!\", topic: \"ALARM SUHU\"},\n    {payload: \"ALARM! Suhu \" + t + \"°C\", color: \"red\"}\n  ];\n}\nreturn [null, {payload: \"Normal (\" + t + \"°C)\", color: \"green\"}];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 100,
+        "wires": [
+            [
+                "a4"
+            ],
+            [
+                "a5"
+            ]
+        ]
+    },
+    {
+        "id": "a4",
+        "type": "ui_toast",
+        "z": "l3f",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "red",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "Notifikasi Merah",
+        "x": 570,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "a5",
+        "type": "ui_text",
+        "z": "l3f",
+        "group": "e3b123847e528280",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Alarm Dashboard",
+        "format": "<span style=\"color:{{msg.color}}; font-weight:bold\">{{msg.payload}}</span>",
+        "layout": "row-spread",
+        "x": 570,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "b1",
+        "type": "ui_switch",
+        "z": "l3f",
+        "name": "",
+        "label": "Mode AUTO / MANUAL",
+        "tooltip": "",
+        "group": "e3b123847e528280",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "AUTO",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "MANUAL",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "x": 150,
+        "y": 200,
+        "wires": [
+            [
+                "b2"
+            ]
+        ]
+    },
+    {
+        "id": "b2",
+        "type": "mqtt out",
+        "z": "l3f",
+        "name": "Mode",
+        "topic": "iot/2410020095/mode",
+        "qos": "0",
+        "retain": "false",
+        "broker": "047a9d7b5e22894b",
+        "x": 380,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "c1",
+        "type": "ui_switch",
+        "z": "l3f",
+        "name": "",
+        "label": "LED",
+        "tooltip": "",
+        "group": "e3b123847e528280",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "x": 110,
+        "y": 260,
+        "wires": [
+            [
+                "c2",
+                "a177ccad4da884eb"
+            ]
+        ]
+    },
+    {
+        "id": "c2",
+        "type": "mqtt out",
+        "z": "l3f",
+        "name": "Kontrol LED",
+        "topic": "iot/2410020095/aktuator/led",
+        "qos": "0",
+        "retain": "false",
+        "broker": "047a9d7b5e22894b",
+        "x": 380,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "d1",
+        "type": "ui_slider",
+        "z": "l3f",
+        "name": "",
+        "label": "PWM LED",
+        "tooltip": "",
+        "group": "e3b123847e528280",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "x": 120,
+        "y": 320,
+        "wires": [
+            [
+                "d2"
+            ]
+        ]
+    },
+    {
+        "id": "d2",
+        "type": "mqtt out",
+        "z": "l3f",
+        "name": "Kontrol PWM",
+        "topic": "iot/2410020095/aktuator/pwm",
+        "qos": "0",
+        "retain": "false",
+        "broker": "047a9d7b5e22894b",
+        "x": 380,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "e1",
+        "type": "ui_switch",
+        "z": "l3f",
+        "name": "",
+        "label": "Buzzer",
+        "tooltip": "",
+        "group": "e3b123847e528280",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "x": 110,
+        "y": 380,
+        "wires": [
+            [
+                "e2"
+            ]
+        ]
+    },
+    {
+        "id": "e2",
+        "type": "mqtt out",
+        "z": "l3f",
+        "name": "Kontrol Buzzer",
+        "topic": "iot/2410020095/aktuator/buzzer",
+        "qos": "0",
+        "retain": "false",
+        "broker": "047a9d7b5e22894b",
+        "x": 380,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "f1",
+        "type": "ui_slider",
+        "z": "l3f",
+        "name": "",
+        "label": "Sudut Servo",
+        "tooltip": "",
+        "group": "e3b123847e528280",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": 180,
+        "step": 1,
+        "x": 120,
+        "y": 440,
+        "wires": [
+            [
+                "f2"
+            ]
+        ]
+    },
+    {
+        "id": "f2",
+        "type": "mqtt out",
+        "z": "l3f",
+        "name": "Kontrol Servo",
+        "topic": "iot/2410020095/aktuator/servo",
+        "qos": "0",
+        "retain": "false",
+        "broker": "047a9d7b5e22894b",
+        "x": 380,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "g1",
+        "type": "mqtt in",
+        "z": "l3f",
+        "name": "Status LED",
+        "topic": "iot/2410020095/status/led",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "047a9d7b5e22894b",
+        "inputs": 0,
+        "x": 130,
+        "y": 520,
+        "wires": [
+            [
+                "g2"
+            ]
+        ]
+    },
+    {
+        "id": "g2",
+        "type": "ui_text",
+        "z": "l3f",
+        "group": "e3b123847e528280",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Status LED",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 350,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "h1",
+        "type": "mqtt in",
+        "z": "l3f",
+        "name": "Status Mode",
+        "topic": "iot/2410020095/status/mode",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "047a9d7b5e22894b",
+        "inputs": 0,
+        "x": 130,
+        "y": 580,
+        "wires": [
+            [
+                "h2"
+            ]
+        ]
+    },
+    {
+        "id": "h2",
+        "type": "ui_text",
+        "z": "l3f",
+        "group": "e3b123847e528280",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Status Mode",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 350,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "i1",
+        "type": "mqtt in",
+        "z": "l3f",
+        "name": "Status Buzzer",
+        "topic": "iot/2410020095/status/buzzer",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "047a9d7b5e22894b",
+        "inputs": 0,
+        "x": 130,
+        "y": 640,
+        "wires": [
+            [
+                "i2"
+            ]
+        ]
+    },
+    {
+        "id": "i2",
+        "type": "ui_text",
+        "z": "l3f",
+        "group": "e3b123847e528280",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Status Buzzer",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 350,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "j1",
+        "type": "mqtt in",
+        "z": "l3f",
+        "name": "Status Servo",
+        "topic": "iot/2410020095/status/servo",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "047a9d7b5e22894b",
+        "inputs": 0,
+        "x": 130,
+        "y": 700,
+        "wires": [
+            [
+                "j2"
+            ]
+        ]
+    },
+    {
+        "id": "j2",
+        "type": "ui_text",
+        "z": "l3f",
+        "group": "e3b123847e528280",
+        "order": 11,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Status Servo (derajat)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 360,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "a177ccad4da884eb",
+        "type": "function",
+        "z": "l3f",
+        "name": "Status LED",
+        "func": "if (msg.payload == \"ON\" || msg.payload == true || msg.payload == 1) {\n    msg.payload = \"ON\";\n} else {\n    msg.payload = \"OFF\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 300,
+        "wires": [
+            [
+                "g2"
+            ]
+        ]
+    },
+    {
+        "id": "047a9d7b5e22894b",
+        "type": "mqtt-broker",
+        "name": "EMQX L3",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "e3b123847e528280",
+        "type": "ui_group",
+        "name": "Level 3",
+        "tab": "b6104bfb54d92550",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "b6104bfb54d92550",
+        "type": "ui_tab",
+        "name": "Kontrol IoT L3",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "597bf566dd16bf32",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
